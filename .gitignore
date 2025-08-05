@@ -8,6 +8,7 @@ __pycache__/
 node_modules/
 rap_venv/
 
+uploads/
 
 # 一些关键文件！！
 *.json
