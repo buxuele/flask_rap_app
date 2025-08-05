@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rap Learning App</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Upload Interface -->
+      <div id="upload-section" class="upload-section">
+        <div class="upload-area">
+          <h1>Rap Learning App</h1>
+          <p>Upload your song to start learning with precise loop control</p>
+          <div class="upload-box" id="upload-box">
+            <div class="upload-icon">📁</div>
+            <p>Drag and drop your audio/video file here</p>
+            <p>or</p>
+            <button class="upload-btn" id="upload-btn">Choose File</button>
+            <input
+              type="file"
+              id="file-input"
+              accept=".mp3,.mp4,.wav,.m4a,video/mp4,audio/mp3,audio/wav,audio/m4a"
+              style="display: none"
+            />
+          </div>
+          <div class="supported-formats">
+            <small>Supported formats: MP3, MP4, WAV, M4A</small>
+          </div>
+        </div>
+        <div id="upload-progress" class="upload-progress" style="display: none">
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <p id="progress-text">Uploading...</p>
+        </div>
+      </div>
+
+      <!-- Main App Interface (hidden initially) -->
+      <div id="app-interface" class="app-interface" style="display: none">
+        <!-- Video Player -->
+        <video
+          id="video-player"
+          style="display: none"
+          controls
+          preload="metadata"
+        ></video>
+        <audio id="audio-player" style="display: none" controls></audio>
+        <div class="media-placeholder" id="media-placeholder">
+          <div class="placeholder-icon">🎵</div>
+          <p>Media will appear here</p>
+        </div>
+
+        <!-- Timeline Control -->
+        <div class="timeline-track" id="timeline-track">
+          <div class="playhead" id="playhead"></div>
+        </div>
+
+        <!-- Lyrics Display -->
+        <div class="lyrics-display">
+          <div id="current-lyrics" class="current-lyrics">
+            点击时间轴上的片段来循环播放和学习歌词
+          </div>
+        </div>
+
+        <!-- Help Modal -->
+        <div id="help-modal" class="help-modal" style="display: none">
+          <div class="help-content">
+            <h3>🎵 说唱学习助手使用指南</h3>
+            <div class="help-section">
+              <h4>🖱️ 鼠标操作</h4>
+              <ul>
+                <li>拖动红色竖条 - 设置循环开始位置</li>
+                <li>拖动蓝色竖条 - 设置循环结束位置</li>
+                <li>点击播放按钮 - 播放/暂停</li>
+                <li>选择播放速度 - 调整学习速度</li>
+              </ul>
+            </div>
+            <div class="help-section">
+              <h4>⌨️ 键盘快捷键</h4>
+              <ul>
+                <li>空格键 - 播放/暂停</li>
+                <li>Ctrl + 加号 - 放大时间轴</li>
+                <li>Ctrl + 减号 - 缩小时间轴</li>
+                <li>Ctrl + 滚轮 - 缩放时间轴</li>
+              </ul>
+            </div>
+            <div class="help-section">
+              <h4>📚 学习建议</h4>
+              <ul>
+                <li>先用0.5x速度熟悉歌词</li>
+                <li>逐句练习，掌握后再加速</li>
+                <li>重复播放直到能跟唱</li>
+              </ul>
+            </div>
+            <button id="close-help" class="control-btn">关闭</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/upload.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/media-player.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/timeline.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  </body>
+</html>
